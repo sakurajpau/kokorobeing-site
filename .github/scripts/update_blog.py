@@ -1,0 +1,80 @@
+"""アメブロ「ことばの深呼吸」の新しい記事を、トップページ(index.html)のブログ欄に入れる。
+GitHub Actions(.github/workflows/update-blog.yml)が毎日1回動かす。手元でも動かせる:
+    python .github/scripts/update_blog.py
+index.html の <!--BLOG:START--> と <!--BLOG:END--> の間だけを書きかえる。
+"""
+import html
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+RSS = "https://rssblog.ameba.jp/sakura-vp/rss20.xml"
+COUNT = 6
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = ROOT / "index.html"
+START, END = "<!--BLOG:START-->", "<!--BLOG:END-->"
+
+
+def fetch():
+    req = urllib.request.Request(RSS, headers={"User-Agent": "Mozilla/5.0 (blog list updater)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def items(xml_bytes):
+    root = ET.fromstring(xml_bytes)
+    out = []
+    for it in root.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        title = (it.findtext("title") or "").strip()
+        # 広告(PR)記事やアメブロ以外へのリンクは入れない
+        if not link.startswith("https://ameblo.jp/sakura-vp/entry-") or not title:
+            continue
+        desc = it.findtext("description") or ""
+        m = re.search(r'<img[^>]+src="(https://stat\.ameba\.jp/[^"]+)"', desc)
+        try:
+            d = parsedate_to_datetime(it.findtext("pubDate") or "")
+            date = f"{d.year}年{d.month}月{d.day}日"
+        except Exception:
+            date = ""
+        out.append({"link": link, "title": title, "img": m.group(1) if m else "", "date": date})
+        if len(out) >= COUNT:
+            break
+    return out
+
+
+def render(posts):
+    cards = []
+    for p in posts:
+        img = (f'<img src="{html.escape(p["img"])}?caw=480" alt="" loading="lazy" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 16px; background: #EEF5F0">'
+               if p["img"] else
+               '<span aria-hidden="true" style="display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; background: #EEF5F0"></span>')
+        cards.append(
+            f'      <a href="{html.escape(p["link"])}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1E2328">'
+            f'{img}<span style="font-size: 13px; color: #5B6770">{html.escape(p["date"])}</span>'
+            f'<span style="font-weight: 700; font-size: 14px; line-height: 1.7">{html.escape(p["title"])}</span></a>')
+    return (START + '\n    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(140px, calc(33.33% - 16px)), 1fr)); gap: 24px 16px">\n'
+            + "\n".join(cards) + "\n    </div>\n    " + END)
+
+
+def main():
+    posts = items(fetch())
+    if not posts:
+        sys.exit("記事が取れませんでした(ページは変えていません)")
+    t = PAGE.read_text(encoding="utf-8")
+    a, b = t.find(START), t.find(END)
+    if a < 0 or b < 0:
+        sys.exit("index.html にブログ欄の目印がありません")
+    n = t[:a] + render(posts) + t[b + len(END):]
+    if n != t:
+        PAGE.write_text(n, encoding="utf-8", newline="")
+        print(f"ブログ欄を更新しました({len(posts)}件)")
+    else:
+        print("新しい記事はありません")
+
+
+if __name__ == "__main__":
+    main()
