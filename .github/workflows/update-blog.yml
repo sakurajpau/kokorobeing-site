@@ -1,0 +1,32 @@
+# アメブロの新しい記事を、毎日1回トップページのブログ欄に入れる
+name: update-blog
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎日 21:00 UTC(アデレード朝7時半ごろ・日本時間朝6時)
+  workflow_dispatch:        # GitHubの「Actions」画面から手で動かすこともできる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-blog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/update_blog.py
+      - name: 変わっていたら保存して公開
+        run: |
+          if git diff --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "ブログ欄を最新記事に更新"
+          git pull --rebase -q origin main
+          git push
