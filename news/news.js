@@ -40,6 +40,12 @@
     nav.appendChild(a);
   });
 
+  // 2026-12-02 本人「スマホで見るとほっこり話がない」: スマホでは、ほっこりする話を相場より前(ニュースのすぐあと)に出す
+  if (window.matchMedia && window.matchMedia('(max-width:859px)').matches) {
+    var hk = wrap.querySelector('section.hokkori'), firstAfter = wrap.querySelector('.sec-today') || market[0];
+    if (hk && firstAfter && (firstAfter.compareDocumentPosition(hk) & 4)) wrap.insertBefore(hk, firstAfter);
+  }
+
   // 食と医療があるときは、日本の面を2段ぶんの高さにして、右の列に「ほかの国」「食と医療」を上下にならべる
   var jp = wrap.querySelector('.sec-japan');
   if (jp && wrap.querySelector('section.food.sec-other')) jp.classList.add('span2');

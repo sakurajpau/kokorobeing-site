@@ -90,13 +90,26 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
 .today li { margin-bottom:6px; }
 .today li:last-child { margin-bottom:0; }
 .today .yr { font-weight:700; color:var(--shu); margin-right:4px; white-space:nowrap; }
+
+.solo { font-size:.8rem; margin-top:6px; }
+.solo a { color:var(--shu); }
+.article { max-width:760px; margin:0 auto; display:grid; gap:22px; }
+.article .crumb { font-size:.85rem; color:var(--sub); }
+.article h1 { font-size:clamp(22px,4.6vw,30px); line-height:1.5; }
+.article .meta { color:var(--sub); font-size:.9rem; border-bottom:3px double var(--shu); padding-bottom:10px; }
+.article .body { font-size:1.02rem; line-height:1.95; }
+.article .body ul { padding-left:1.2em; }
+.article .body li { margin-bottom:8px; }
+.article .why { background:var(--soft); padding:10px 14px; color:var(--ink); }
+.article .more ul { padding-left:1.2em; margin:0; }
+.article .more li { margin-bottom:6px; }
 </style>
-<link rel="stylesheet" href="../../news/news.css?v=06d8f176">
+<link rel="stylesheet" href="../../news/news.css?v=f1ffc4ce">
 </head>
 <body>
 <header class="head"><div class="in">
 <a class="logo" href="../../index.html" style="display: inline-flex; align-items: center; gap: 10px" aria-label="KoKoRoBeing"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40" style="flex: none"><path d="M33 13.5A15 15 0 1 0 34.5 24" fill="none" stroke="#3E6A5A" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="3.2" fill="#C9A35B"/></svg><span><span style="color: #3E6A5A">KoKoRo</span>Being</span></a>
-<nav aria-label="メインメニュー"><a href="../../index.html">トップ</a><a href="../../program-3months/index.html">三か月プログラム</a><a href="../../profile/index.html">咲空麻美について</a><a href="../../news/index.html" class="on">いまここニュース</a><a href="../../index.html#contact">お問い合わせ</a><a class="lang" href="../../en/news/index.html" lang="en" hreflang="en">English</a><a class="lang" href="../../id/news/index.html" lang="id" hreflang="id">Indonesia</a><a class="lang" href="../../ko/news/index.html" lang="ko" hreflang="ko">한국어</a></nav>
+<nav aria-label="メインメニュー"><a href="../../index.html">トップ</a><a href="../../program-3months/index.html">三か月プログラム</a><a href="../../profile/index.html">咲空麻美について</a><a href="../../yomimono/index.html">読みもの</a><a href="../../news/index.html" class="on">いまここニュース</a><a href="../../index.html#contact">お問い合わせ</a><a class="lang" href="../../en/news/index.html" lang="en" hreflang="en">English</a><a class="lang" href="../../id/news/index.html" lang="id" hreflang="id">Indonesia</a><a class="lang" href="../../ko/news/index.html" lang="ko" hreflang="ko">한국어</a></nav>
 </div></header>
 <main>
 <div class="wrap">
@@ -119,7 +132,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：話し合いが止まったまま、言葉と攻撃のやり合いが続いています。ホルムズ海峡は世界の原油の通り道です。</div>
   <div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/iran-says-it-will-use-all-available-means-to-counter-us-blockade" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.cbsnews.com/live-updates/iran-war-us-trump-blockade-strait-of-hormuz-ship-attacks/" target="_blank" rel="noopener">CBS News</a>／<a href="https://www.axios.com/2026/11/20/witkoff-kushner-meet-qatari-mediators-iran" target="_blank" rel="noopener">Axios</a>／<a href="https://www.middleeastmonitor.com/20261122-iran-says-reopening-hormuz-not-difficult-if-us-accepts-tehrans-conditions" target="_blank" rel="noopener">Middle East Monitor</a>／<a href="https://www.yahoo.com/news/world/articles/iran-says-held-talks-qatari-205635039.html" target="_blank" rel="noopener">Yahoo News（AFP）</a>／<a href="https://bangkokpost.com/world/3359694/iran-strike-wounds-two-in-bahrain-saudi-condemns-criminal-attacks" target="_blank" rel="noopener">Bangkok Post（バーレーン）</a>／<a href="https://www.youtube.com/watch?v=DmJoP8rc4r8" target="_blank" rel="noopener">YouTube（Middle East Eye）</a>／<a href="https://www.youtube.com/watch?v=r_u2eS8Brhc" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-1/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">2</span><div>
   <div class="t">イエメン：港町ホデイダの通信の建物に空爆、フーシ派は「17人が亡くなった」と発表</div>
   <ul>
@@ -129,7 +142,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：攻撃のやり合いが続き、紅海の港町で暮らす人たちが巻きこまれています。</div>
   <div class="src">引用元：<a href="https://www.newarab.com/news/yemens-houthis-say-saudi-attack-kills-17" target="_blank" rel="noopener">The New Arab</a>／<a href="https://en.politis.com.cy/news/world/1073359/houthis-17-killed-in-saudi-attack-on-hudaydah" target="_blank" rel="noopener">Politis</a>／<a href="https://www.kurdistan24.net/en/story/955004/houthi-media-says-saudi-strike-kills-10-in-yemens-hodeida" target="_blank" rel="noopener">Kurdistan24</a>／<a href="https://www.daily-sun.com/world/910809" target="_blank" rel="noopener">Daily Sun</a>／<a href="https://www.thenationalnews.com/news/mena/2026/11/20/saudi-led-coalition-tells-civilians-to-leave-yemens-hodeidah-port-ahead-of-strikes/" target="_blank" rel="noopener">The National（20日）</a>／<a href="https://www.youtube.com/watch?v=0bsjQGyDdyU" target="_blank" rel="noopener">YouTube（Middle East Eye）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-2/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">3</span><div>
   <div class="t">ヨルダン川西岸：救急隊員への攻撃が大きくふえたと、イスラエルの人権団体が報告<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -139,7 +152,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：けが人を助けに行く人が安全でなければ、助かるはずの命も助からなくなります。</div>
   <div class="src">引用元：<a href="https://www.yahoo.com/news/world/articles/israeli-attacks-medics-occupied-west-053801676.html" target="_blank" rel="noopener">Yahoo News（Al Jazeera）</a>／<a href="https://www.arabnews.com/middle-east/palestinian-medics-in-west-bank-face-rising-israeli-attacks-rights-group-says-3013753" target="_blank" rel="noopener">Arab News</a>／<a href="https://www.arabnews.pk/middle-east/palestinian-medics-in-west-bank-face-rising-israeli-attacks-rights-group-says-3007852" target="_blank" rel="noopener">Arab News PK</a>／<a href="https://www.youtube.com/watch?v=CcoV1IKeHfY" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a>／<a href="https://www.youtube.com/watch?v=3J0QK-cOus4" target="_blank" rel="noopener">YouTube（Al Jazeera English・救急隊員）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-3/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">4</span><div>
   <div class="t">ガザ：水を配る仕事をしていた国連機関の職員が、攻撃で亡くなる<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -148,7 +161,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：停戦中のはずのガザで、人びとに水を届ける人まで命を落としています。</div>
   <div class="src">引用元：<a href="https://qudsnen.com/post?id=68645&amp;slug=unrwa-employee-killed-in-israeli-strike-on-northern-gazas-jabalia-camp" target="_blank" rel="noopener">Quds News Network</a>／<a href="https://www.youtube.com/watch?v=QCPPxWTKSpI" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-4/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">5</span><div>
   <div class="t">「ガザは毒におおわれた荒れ地になった」支援団体オックスファムが報告<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -158,7 +171,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：戦いが止まっても、土や水が汚れたままでは暮らしを立て直せません。</div>
   <div class="src">引用元：<a href="https://www.newarab.com/news/israels-genocide-has-turned-gaza-toxic-wasteland-oxfam" target="_blank" rel="noopener">The New Arab</a>／<a href="https://www.thejournal.ie/gaza-toxic-wasteland-report-7232658-Nov2026/" target="_blank" rel="noopener">The Journal</a>／<a href="https://qudsnen.com/post?id=68646&amp;slug=israeli-attacks-have-turned-gaza-into-toxic-wasteland-oxfam" target="_blank" rel="noopener">Quds News Network</a>／<a href="https://www.youtube.com/watch?v=Hq-OKqrxrpM" target="_blank" rel="noopener">YouTube（TRT World）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-5/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">6</span><div>
   <div class="t">イスラエル：新しい政府づくりの話し合いはまとまらず。期限は12月6日</div>
   <ul>
@@ -168,7 +181,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：だれが政権をにぎるかで、ガザ・西岸・イランへのイスラエルの向き合い方が変わります。</div>
   <div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/22/netanyahus-likud-eisenkots-yashar-end-coalition-talks-without-deal" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.timesofisrael.com/liveblog-november-23-2026/" target="_blank" rel="noopener">Times of Israel</a>／<a href="https://today.lorientlejour.com/article/1555314/netanyahu-and-eisenkot-parties-end-coalition-talks-without-agreement.html" target="_blank" rel="noopener">L'Orient Today</a>／<a href="https://www.arabnews.jp/en/middle-east/netanyahu-eisenkot-parties-end-talks-without-deal-on-forming-israel-govt-3001574" target="_blank" rel="noopener">Arab News Japan</a>／<a href="https://www.dawn.com/news/2046448/netanyahu-and-eisenkots-parties-resume-talks-to-form-coalition-govt-in-israel" target="_blank" rel="noopener">Dawn</a>／<a href="https://saudigazette.com.sa/article/666452/world/israels-coalition-talks-stall-as-netanyahu-eisenkot-clash-over-premiership" target="_blank" rel="noopener">Saudi Gazette</a>／<a href="https://www.youtube.com/watch?v=3ZW8X1Lrv4Q" target="_blank" rel="noopener">YouTube（TRT World）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-6/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">7</span><div>
   <div class="t">レバノン：国連の部隊「10月だけで砲弾2,840発、空爆90回」。陣地の引きわたしが進む<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -178,7 +191,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：見はり役の国連の部隊がいなくなったあと、南部の人びとをだれが守るのかが問われます。</div>
   <div class="src">引用元：<a href="https://www.arabnews.pk/middle-east/unifil-records-2840-israeli-artillery-shells-90-airstrikes-in-southern-lebanon-in-october-alone-3007646" target="_blank" rel="noopener">Arab News PK</a>／<a href="https://sana.sy/en/middle-east/2360350/" target="_blank" rel="noopener">SANA</a>／<a href="https://qncnews.com/2026/11/21/un-peacekeepers-record-2840-israeli-artillery-rounds-in-south-lebanon-in-october/" target="_blank" rel="noopener">QNC News</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-7/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">8</span><div>
   <div class="t">シリア：フランスの国会議員団がダマスカスへ。国の建て直しを話し合う<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -187,7 +200,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：長い戦争のあと、シリアがまわりの国やヨーロッパとの関係を結び直そうとしています。</div>
   <div class="src">引用元：<a href="https://sana.sy/en/syria/2361238" target="_blank" rel="noopener">SANA</a>／<a href="https://www.arabnews.com/middle-east/syria-and-iraq-pledge-stronger-security-cooperation-as-leaders-meet-in-damascus-3008663" target="_blank" rel="noopener">Arab News（10月）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-8/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">9</span><div>
   <div class="t">かずさん（越境3.0・石田和靖さん）の解説：「挙国一致内閣」の呼びかけは、ネタニヤフ首相のわな<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -198,7 +211,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：石田さんは、次の政権がだれになるかで、イランへの再攻撃があるかどうか、ホルムズ海峡がどうなるか、そして日本に来る石油がどうなるかが決まる、と話しています。</div>
   <div class="src">引用元：<a href="https://www.youtube.com/watch?v=a02ygyrA_B8" target="_blank" rel="noopener">YouTube（越境3.0チャンネル）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/mideast-9/index.html">この話だけのページ →</a></div></div></li>
 </ol>
 </section>
 
@@ -214,7 +227,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：フランスに続いて、ヨーロッパで「暮らしを守れ」という声が強まっています。</div>
   <div class="src">引用元：<a href="https://vrt.be/vrtnws/en/2026/11/23/national-demonstration-against-de-wever-i-government-hits-flight" target="_blank" rel="noopener">VRT</a>／<a href="https://www.france24.com/en/video/20261123-airports-public-transport-shut-down-amid-national-strike-in-belgium" target="_blank" rel="noopener">France 24</a>／<a href="https://www.aljazeera.com/news/2026/11/23/anti-austerity-strike-spurs-transport-chaos-across-belgium" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.yahoo.com/news/world/articles/flights-grounded-belgium-due-strike-112925930.html" target="_blank" rel="noopener">Yahoo News</a>／<a href="https://saudigazette.com.sa/article/666472/world/flights-and-train-services-canceled-in-belgium-as-unions-strike-in-protest-against-austerity-policies" target="_blank" rel="noopener">Saudi Gazette</a>／<a href="https://www.youtube.com/watch?v=AqGOqboqCtY" target="_blank" rel="noopener">YouTube（TRT World）</a>／<a href="https://www.youtube.com/watch?v=xIbkQUvpjCs" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/world-1/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">2</span><div>
   <div class="t">英国、ロヒンギャへのジェノサイドを公式に認める。ミャンマー軍の幹部に制裁<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -224,7 +237,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：裁判所の判断が、言葉だけでなく、実際の制裁につながり始めました。</div>
   <div class="src">引用元：<a href="https://www.gov.uk/government/news/uk-leads-global-action-with-major-new-measures-against-myanmar-military-following-landmark-genocide-judgment" target="_blank" rel="noopener">GOV.UK（英国政府）</a>／<a href="https://www.lbc.co.uk/article/uk-sanctions-myanmar-president-genocide-ruling-5HjdnRP_2/" target="_blank" rel="noopener">LBC</a>／<a href="https://www.yahoo.com/news/world/articles/uk-sanctions-myanmar-president-military-194837765.html" target="_blank" rel="noopener">Yahoo News</a>／<a href="https://www.daily-sun.com/world/910983" target="_blank" rel="noopener">Daily Sun</a>／<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-12307/" target="_blank" rel="noopener">英国議会図書館</a>／<a href="https://www.youtube.com/watch?v=qojS81zhCAg" target="_blank" rel="noopener">YouTube（TRT World）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/world-2/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">3</span><div>
   <div class="t">コンゴ民主共和国：エボラが広がる地域で戦い、WHOの職員らが病院に取り残される<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -233,7 +246,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：病気を止める仕事が、戦いのために止まってしまいます。</div>
   <div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/who-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.yahoo.com/news/world/articles/chief-calls-peace-amid-heavy-003951922.html" target="_blank" rel="noopener">Yahoo News（AFP）</a>／<a href="https://sightmagazine.com.au/news/who-chief-says-fighting-near-congo-ebola-outbreak-area-disrupts-response-efforts/" target="_blank" rel="noopener">Sight Magazine（ロイター）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/world-3/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">4</span><div>
   <div class="t">スーダン：首都への無人機の攻撃、軍の関係者は「エチオピアから飛ばされた」<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -242,7 +255,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：スーダンの内戦に、となりの国がかかわっているおそれが出てきました。</div>
   <div class="src">引用元：<a href="https://www.newarab.com/news/drone-strikes-hit-homes-un-premises-sudans-capital" target="_blank" rel="noopener">The New Arab</a>／<a href="https://www.arabnews.jp/en/middle-east/drone-strikes-hit-homes-un-premises-in-sudans-capital-3001571" target="_blank" rel="noopener">Arab News Japan</a>／<a href="https://www.channelstv.com/2026/11/23/drone-strikes-hit-homes-un-building-in-sudans-capital/" target="_blank" rel="noopener">Channels TV</a>／<a href="https://www.manilatimes.net/2026/11/24/world/americas-emea/drones-hit-homes-un-building-in-sudan/2476159" target="_blank" rel="noopener">Manila Times（AFP）</a>／<a href="https://www.anews.com.tr/world/2026/11/23/saudi-arabia-egypt-condemn-khartoum-drone-attacks-urge-protection-for-un-staff" target="_blank" rel="noopener">anews</a>／<a href="https://www.youtube.com/watch?v=fnj8w_6LV28" target="_blank" rel="noopener">YouTube（Middle East Eye）</a>／<a href="https://www.youtube.com/watch?v=tM6AOoCsC5w" target="_blank" rel="noopener">YouTube（TRT World）</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/world-4/index.html">この話だけのページ →</a></div></div></li>
 <li class="item"><span class="n">5</span><div>
   <div class="t">ポーランド「ロシアがウクライナ系のラッパーを2度ねらった」。デンマークはロシアの外交官を追い出す<span class="tag">日本で報道が少ない</span></div>
   <ul>
@@ -252,35 +265,35 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
   </ul>
   <div class="why">なぜ大事か：戦争が、戦場からはなれたヨーロッパの町のくらしにまで入りこんでいます。</div>
   <div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/poland-says-russia-tried-to-assassinate-ukrainian-rapper-twice" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://eutoday.net/poland-denmark-russian-assassination-plots-kyivstoner/" target="_blank" rel="noopener">EU Today</a>／<a href="https://finwire.io/news/world-news/russia-allegedly-tried-to-kill-ukrainian-rapper-in-poland-and-then-denmark" target="_blank" rel="noopener">Finwire</a></div>
-</div></li>
+<div class="solo"><a href="../../news/2026-11-24/world-5/index.html">この話だけのページ →</a></div></div></li>
 </ol>
 </section>
 
 <section>
 <h2>ほかの国の話題 <small>日本ではあまり見かけないもの</small></h2>
 <div class="mini">
-  <div class="item"><div><div class="t">インドネシア：お菓子の工場の火事、亡くなった人は少なくとも24人に</div>ジャワ島バンテン州セランのお菓子の工場で21日に起きた火事で、警察は23日、少なくとも24人が亡くなったと発表しました（アルジャジーラ・イングリッシュの動画は26人と伝えています）。約30人の行方がまだ分からず、捜索が続いています。火が出たとき、工場には約300人がいて、29人が助け出され、うち5人が入院しました。大統領の顧問は、エアコンの電気のショートが原因のおそれがあるとしつつ、「さらに調べが必要だ」と話しています。<div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/indonesian-police-remove-24-body-bags-from-factory-fire-site" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://gulfnews.com/world/asia/death-toll-from-indonesia-factory-fire-rises-to-24-police-1.500758060" target="_blank" rel="noopener">Gulf News</a>／<a href="https://www.yahoo.com/news/world/articles/least-24-dead-fire-candy-133937151.html" target="_blank" rel="noopener">Yahoo News</a>／<a href="https://www.youtube.com/watch?v=dZ0phoHNeqs" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a></div></div></div>
-  <div class="item"><div><div class="t">米国アイオワ州：軍が、鉛をふくむ爆薬 約5トンを爆破で処分する計画。裁判所が止め、大統領も「待て」</div>米軍は、アイオワ州ミドルタウンの弾薬工場で、古くなった「アジ化鉛」（弾薬に使う爆薬）約1万ポンド（約4.5トン）を爆破して処分する計画です。環境団体がうったえ、連邦の控訴裁判所が計画をいったん止めました。住民は、鉛が空気や土に広がることを心配しています。トランプ大統領は23日、裁判所が認めるまで爆破しないよう軍に命じたと話しました。環境保護庁は、この薬品が不安定になっていて、動かすのも危ないと説明しています。<div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/extremely-concerning-inside-a-us-army-plan-to-detonate-iowa-lead-stores" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.cnn.com/2026/11/21/us/iowa-army-detonation-what-we-know" target="_blank" rel="noopener">CNN</a>／<a href="https://www.kcrg.com/2026/11/23/president-trump-orders-military-pause-iowa-detonation/" target="_blank" rel="noopener">KCRG</a>／<a href="https://www.cbsnews.com/chicago/news/iowa-detonation-lead-azide-paused-indefinitely-court-order/" target="_blank" rel="noopener">CBS News</a></div></div></div>
-  <div class="item"><div><div class="t">英国：AIを使った乳がん検診の試み、約70万人で始まる</div>英国の国の医療サービス（NHS）は、AIを使った乳がん検診の試みを始めました。3年間で70万人近くの女性が加わる見こみで、30か所で行います（約66万人とする報道もあります）。いまは2人の専門家が画像を見ていますが、AIの助けがあれば1人で足りるかどうかを確かめます。ふだんの検診を受ける人に説明があり、加わりたくない人はことわれます。専門家からは、治さなくてよい軽い病気まで見つけすぎるおそれがあるという声も出ています。<div class="src">引用元：<a href="https://www.semafor.com/article/11/23/2026/uk-starts-major-ai-breast-cancer-trial" target="_blank" rel="noopener">Semafor</a>／<a href="https://www.manilatimes.net/2026/11/23/world/americas-emea/england-launches-worlds-largest-ai-aided-breast-cancer-screening-trial/2476284" target="_blank" rel="noopener">Manila Times（AFP）</a>／<a href="https://www.youtube.com/watch?v=Zfll-WdbVtA" target="_blank" rel="noopener">YouTube（TRT World）</a></div></div></div>
-  <div class="item"><div><div class="t">オーストラリア：SNSやAIチャットに「利用者を守る義務」を負わせる法案、上院で話し合い</div>オーストラリアの政府は、SNS、ゲーム、AIチャットなどのネットのサービスに、害のある中身から利用者を守るための最低限の基準を守らせる法案（デジタル注意義務法案）を進めています。暴力的な過激思想や子どもへの虐待、にせの裸の画像などへの対応を求め、子どもには、摂食障害をすすめる中身や女性への敵意をあおる中身を見せないようにします。SNSでは、おすすめを自動で出すしくみを使うかどうかを利用者が選べるようにします。法案は10月28日に下院を通り、23日に上院で話し合われました。野党からは「害の決め方があいまいだ」という批判が出ています。<div class="src">引用元：<a href="https://www.infrastructure.gov.au/department/media/news/digital-duty-care-bill-introduced" target="_blank" rel="noopener">オーストラリア政府</a>／<a href="https://www.lexology.com/library/detail.aspx?g=f0234b27-125f-48ce-b825-56bef48905ad" target="_blank" rel="noopener">Lexology</a>／<a href="https://sarahhenderson.com.au/online-safety-amendment-digital-duty-of-care-bill-2026-second-reading-23-november-2026/" target="_blank" rel="noopener">Sarah Henderson（上院での発言）</a>／<a href="https://www.youtube.com/watch?v=WXaRh8tnd38" target="_blank" rel="noopener">YouTube（TRT World）</a></div></div></div>
+  <div class="item"><div><div class="t">インドネシア：お菓子の工場の火事、亡くなった人は少なくとも24人に</div>ジャワ島バンテン州セランのお菓子の工場で21日に起きた火事で、警察は23日、少なくとも24人が亡くなったと発表しました（アルジャジーラ・イングリッシュの動画は26人と伝えています）。約30人の行方がまだ分からず、捜索が続いています。火が出たとき、工場には約300人がいて、29人が助け出され、うち5人が入院しました。大統領の顧問は、エアコンの電気のショートが原因のおそれがあるとしつつ、「さらに調べが必要だ」と話しています。<div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/indonesian-police-remove-24-body-bags-from-factory-fire-site" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://gulfnews.com/world/asia/death-toll-from-indonesia-factory-fire-rises-to-24-police-1.500758060" target="_blank" rel="noopener">Gulf News</a>／<a href="https://www.yahoo.com/news/world/articles/least-24-dead-fire-candy-133937151.html" target="_blank" rel="noopener">Yahoo News</a>／<a href="https://www.youtube.com/watch?v=dZ0phoHNeqs" target="_blank" rel="noopener">YouTube（Al Jazeera English）</a></div></div><div class="solo"><a href="../../news/2026-11-24/other-1/index.html">この話だけのページ →</a></div></div>
+  <div class="item"><div><div class="t">米国アイオワ州：軍が、鉛をふくむ爆薬 約5トンを爆破で処分する計画。裁判所が止め、大統領も「待て」</div>米軍は、アイオワ州ミドルタウンの弾薬工場で、古くなった「アジ化鉛」（弾薬に使う爆薬）約1万ポンド（約4.5トン）を爆破して処分する計画です。環境団体がうったえ、連邦の控訴裁判所が計画をいったん止めました。住民は、鉛が空気や土に広がることを心配しています。トランプ大統領は23日、裁判所が認めるまで爆破しないよう軍に命じたと話しました。環境保護庁は、この薬品が不安定になっていて、動かすのも危ないと説明しています。<div class="src">引用元：<a href="https://www.aljazeera.com/news/2026/11/23/extremely-concerning-inside-a-us-army-plan-to-detonate-iowa-lead-stores" target="_blank" rel="noopener">Al Jazeera</a>／<a href="https://www.cnn.com/2026/11/21/us/iowa-army-detonation-what-we-know" target="_blank" rel="noopener">CNN</a>／<a href="https://www.kcrg.com/2026/11/23/president-trump-orders-military-pause-iowa-detonation/" target="_blank" rel="noopener">KCRG</a>／<a href="https://www.cbsnews.com/chicago/news/iowa-detonation-lead-azide-paused-indefinitely-court-order/" target="_blank" rel="noopener">CBS News</a></div></div><div class="solo"><a href="../../news/2026-11-24/other-2/index.html">この話だけのページ →</a></div></div>
+  <div class="item"><div><div class="t">英国：AIを使った乳がん検診の試み、約70万人で始まる</div>英国の国の医療サービス（NHS）は、AIを使った乳がん検診の試みを始めました。3年間で70万人近くの女性が加わる見こみで、30か所で行います（約66万人とする報道もあります）。いまは2人の専門家が画像を見ていますが、AIの助けがあれば1人で足りるかどうかを確かめます。ふだんの検診を受ける人に説明があり、加わりたくない人はことわれます。専門家からは、治さなくてよい軽い病気まで見つけすぎるおそれがあるという声も出ています。<div class="src">引用元：<a href="https://www.semafor.com/article/11/23/2026/uk-starts-major-ai-breast-cancer-trial" target="_blank" rel="noopener">Semafor</a>／<a href="https://www.manilatimes.net/2026/11/23/world/americas-emea/england-launches-worlds-largest-ai-aided-breast-cancer-screening-trial/2476284" target="_blank" rel="noopener">Manila Times（AFP）</a>／<a href="https://www.youtube.com/watch?v=Zfll-WdbVtA" target="_blank" rel="noopener">YouTube（TRT World）</a></div></div><div class="solo"><a href="../../news/2026-11-24/other-3/index.html">この話だけのページ →</a></div></div>
+  <div class="item"><div><div class="t">オーストラリア：SNSやAIチャットに「利用者を守る義務」を負わせる法案、上院で話し合い</div>オーストラリアの政府は、SNS、ゲーム、AIチャットなどのネットのサービスに、害のある中身から利用者を守るための最低限の基準を守らせる法案（デジタル注意義務法案）を進めています。暴力的な過激思想や子どもへの虐待、にせの裸の画像などへの対応を求め、子どもには、摂食障害をすすめる中身や女性への敵意をあおる中身を見せないようにします。SNSでは、おすすめを自動で出すしくみを使うかどうかを利用者が選べるようにします。法案は10月28日に下院を通り、23日に上院で話し合われました。野党からは「害の決め方があいまいだ」という批判が出ています。<div class="src">引用元：<a href="https://www.infrastructure.gov.au/department/media/news/digital-duty-care-bill-introduced" target="_blank" rel="noopener">オーストラリア政府</a>／<a href="https://www.lexology.com/library/detail.aspx?g=f0234b27-125f-48ce-b825-56bef48905ad" target="_blank" rel="noopener">Lexology</a>／<a href="https://sarahhenderson.com.au/online-safety-amendment-digital-duty-of-care-bill-2026-second-reading-23-november-2026/" target="_blank" rel="noopener">Sarah Henderson（上院での発言）</a>／<a href="https://www.youtube.com/watch?v=WXaRh8tnd38" target="_blank" rel="noopener">YouTube（TRT World）</a></div></div><div class="solo"><a href="../../news/2026-11-24/other-4/index.html">この話だけのページ →</a></div></div>
 </div>
 </section>
 
 <section>
 <h2>日本のトップ5 <small>大手があまり流さないけれど、知っておきたい話</small></h2>
 <ol class="list">
-<li class="item"><span class="n">1</span><div><div class="t">柏崎刈羽原発で作業員が亡くなる事故、東京電力はすべての工事を止める</div>22日の午前11時半ごろ、新潟県の東京電力 柏崎刈羽原子力発電所の構内で、建てている事務所の建物に使うガラス（1枚 約70キロ）の荷ほどきをしていたところ、十数枚がたおれ、下請け会社の38歳の男性が下じきになって亡くなりました。東京電力は、安全が確かめられるまで発電所の中のすべての工事を止めると発表しました。この発電所で人が亡くなる事故は1997年以来で、今年度は作業中の人身事故が15件起きていると伝えられています。<b>なぜ知っておきたいか：</b>原発を動かす会社の、現場の安全の守り方が問われています。<div class="src">引用元：<a href="https://news.web.nhk/newsweb/na/nd-20261123de80213" target="_blank" rel="noopener">NHK</a>／<a href="https://news.yahoo.co.jp/articles/388f9674c3bcebd67ba3912b0127d460e4a3f028" target="_blank" rel="noopener">BSN新潟放送（Yahoo!ニュース）</a>／<a href="https://news.infoseek.co.jp/article/jiji_2026112200336/" target="_blank" rel="noopener">時事通信（Infoseek）</a></div></div></li>
-<li class="item"><span class="n">2</span><div><div class="t">愛知県の調査：「多文化共生」を理解している人は39.7％、4割に届かず</div>愛知県が県民に聞いた調査で、「多文化共生社会」という考え方を「よく理解している」（7.5％）と「ある程度理解している」（32.2％）を合わせた人は39.7％でした。「理解していない」は40.1％です。県内に外国人が多く住むことについては、「習慣や文化のちがいからトラブルが起きるおそれ」（39％）、「治安が悪くなるおそれ」（34.2％）を心配する答えがありました。調査は7月に3,000人に聞き、1,701人が答えました。愛知県は、くらす外国人の数が全国で3番目に多い県です。県は、知らせる活動を強めるとしています。<b>なぜ知っておきたいか：</b>となりでくらす人どうしが、おたがいをどう知っていくかは、どの町にも関わる話です。<div class="src">引用元：<a href="https://news.web.nhk/newsweb/na/nd-20261123de80215" target="_blank" rel="noopener">NHK</a>／<a href="https://www.chunichi.co.jp/article/1340264" target="_blank" rel="noopener">中日新聞</a>／<a href="https://higashiaichi.jp/news/detail.php?id=28150" target="_blank" rel="noopener">東愛知新聞</a></div></div></li>
-<li class="item"><span class="n">3</span><div><div class="t">愛知・豊橋市の養鶏場で鳥インフルエンザ、約8万羽を処分へ</div>愛知県は23日、豊橋市の卵をとるにわとりの農場で、強い毒性の鳥インフルエンザの陽性が確かめられたと発表し、約8万羽の処分を始めました。22日に死ぬにわとりがふえ、農場が県に知らせていました。県は、農場から半径10キロの中にある35の農場、約281万羽について、にわとりや卵を動かすことを制限しました。作業は27日までに終える予定です。この冬、国内で確かめられたのは3例目です。<b>なぜ知っておきたいか：</b>卵の値段や、鳥を飼う農家のくらしに関わります。<div class="src">引用元：<a href="https://www.agrinews.co.jp/news/index/420709" target="_blank" rel="noopener">日本農業新聞</a>／<a href="https://www.chunichi.co.jp/article/1343492" target="_blank" rel="noopener">中日新聞</a>／<a href="https://news.yahoo.co.jp/articles/2fbcd59e931dc7ca9581624f1fc45ecf739d1290" target="_blank" rel="noopener">読売新聞（Yahoo!ニュース）</a>／<a href="https://higashiaichi.jp/news/detail.php?id=28273" target="_blank" rel="noopener">東愛知新聞</a></div></div></li>
-<li class="item"><span class="n">4</span><div><div class="t">iDeCo（個人型の年金）が12月1日から変わる。70歳になるまで加入できるように</div>自分で積み立てて老後にそなえる年金のしくみ「iDeCo」が、12月1日から変わります。加入できる年齢は、いまの原則65歳未満から70歳未満に上がります。毎月の積み立ての上限も上がり、自営業の人などは月6.8万円から7.5万円に、会社の年金がない会社員は月6.2万円になります（上限が上がるのは2027年1月の積み立て分からとされています）。受け取りを始められる年齢の上限（75歳）は変わりません。<b>なぜ知っておきたいか：</b>老後のお金のそなえ方の選び方が広がります。くわしくは金融機関などで確かめてください。<div class="src">引用元：<a href="https://www.mhlw.go.jp/web_magazine/column/20261020.html" target="_blank" rel="noopener">厚生労働省 Webマガジン</a>／<a href="https://www.gov-online.go.jp/article/202412/entry-6825.html" target="_blank" rel="noopener">政府広報オンライン</a>／<a href="https://www.resonabank.co.jp/nenkin/ideco/qa/faq8540.html" target="_blank" rel="noopener">りそな銀行</a></div></div></li>
-<li class="item"><span class="n">5</span><div><div class="t">最低賃金、残る3県も12月はじめに上がる。全国平均は1,177円に（原典未確認）</div>今年度の新しい最低賃金は、12月1日に岩手県と熊本県、12月2日に沖縄県で始まり、これで47都道府県すべてで上がります。全国の平均は1時間1,177円で、前の年度より56円（約5％）上がりました。いちばん高いのは東京都の1,280円、いちばん低いのは宮崎県の1,085円です。数字は解説サイトのまとめによるもので、国の発表そのものは確かめられていません。<b>なぜ知っておきたいか：</b>パートやアルバイトで働く人の時給と、小さな会社やお店の経営に関わります。<div class="src">引用元：<a href="https://taxlabor.com/minimum-wage-japan/" target="_blank" rel="noopener">税務・労務ナビ</a>／<a href="https://hojyokin-portal.jp/columns/saitei_chingin" target="_blank" rel="noopener">補助金ポータル</a>／<a href="https://hiro-money.com/articles/saitei-chingin-2026-hakko-itsukara/" target="_blank" rel="noopener">hiro-money</a></div></div></li>
+<li class="item"><span class="n">1</span><div><div class="t">柏崎刈羽原発で作業員が亡くなる事故、東京電力はすべての工事を止める</div>22日の午前11時半ごろ、新潟県の東京電力 柏崎刈羽原子力発電所の構内で、建てている事務所の建物に使うガラス（1枚 約70キロ）の荷ほどきをしていたところ、十数枚がたおれ、下請け会社の38歳の男性が下じきになって亡くなりました。東京電力は、安全が確かめられるまで発電所の中のすべての工事を止めると発表しました。この発電所で人が亡くなる事故は1997年以来で、今年度は作業中の人身事故が15件起きていると伝えられています。<b>なぜ知っておきたいか：</b>原発を動かす会社の、現場の安全の守り方が問われています。<div class="src">引用元：<a href="https://news.web.nhk/newsweb/na/nd-20261123de80213" target="_blank" rel="noopener">NHK</a>／<a href="https://news.yahoo.co.jp/articles/388f9674c3bcebd67ba3912b0127d460e4a3f028" target="_blank" rel="noopener">BSN新潟放送（Yahoo!ニュース）</a>／<a href="https://news.infoseek.co.jp/article/jiji_2026112200336/" target="_blank" rel="noopener">時事通信（Infoseek）</a></div><div class="solo"><a href="../../news/2026-11-24/japan-1/index.html">この話だけのページ →</a></div></div></li>
+<li class="item"><span class="n">2</span><div><div class="t">愛知県の調査：「多文化共生」を理解している人は39.7％、4割に届かず</div>愛知県が県民に聞いた調査で、「多文化共生社会」という考え方を「よく理解している」（7.5％）と「ある程度理解している」（32.2％）を合わせた人は39.7％でした。「理解していない」は40.1％です。県内に外国人が多く住むことについては、「習慣や文化のちがいからトラブルが起きるおそれ」（39％）、「治安が悪くなるおそれ」（34.2％）を心配する答えがありました。調査は7月に3,000人に聞き、1,701人が答えました。愛知県は、くらす外国人の数が全国で3番目に多い県です。県は、知らせる活動を強めるとしています。<b>なぜ知っておきたいか：</b>となりでくらす人どうしが、おたがいをどう知っていくかは、どの町にも関わる話です。<div class="src">引用元：<a href="https://news.web.nhk/newsweb/na/nd-20261123de80215" target="_blank" rel="noopener">NHK</a>／<a href="https://www.chunichi.co.jp/article/1340264" target="_blank" rel="noopener">中日新聞</a>／<a href="https://higashiaichi.jp/news/detail.php?id=28150" target="_blank" rel="noopener">東愛知新聞</a></div><div class="solo"><a href="../../news/2026-11-24/japan-2/index.html">この話だけのページ →</a></div></div></li>
+<li class="item"><span class="n">3</span><div><div class="t">愛知・豊橋市の養鶏場で鳥インフルエンザ、約8万羽を処分へ</div>愛知県は23日、豊橋市の卵をとるにわとりの農場で、強い毒性の鳥インフルエンザの陽性が確かめられたと発表し、約8万羽の処分を始めました。22日に死ぬにわとりがふえ、農場が県に知らせていました。県は、農場から半径10キロの中にある35の農場、約281万羽について、にわとりや卵を動かすことを制限しました。作業は27日までに終える予定です。この冬、国内で確かめられたのは3例目です。<b>なぜ知っておきたいか：</b>卵の値段や、鳥を飼う農家のくらしに関わります。<div class="src">引用元：<a href="https://www.agrinews.co.jp/news/index/420709" target="_blank" rel="noopener">日本農業新聞</a>／<a href="https://www.chunichi.co.jp/article/1343492" target="_blank" rel="noopener">中日新聞</a>／<a href="https://news.yahoo.co.jp/articles/2fbcd59e931dc7ca9581624f1fc45ecf739d1290" target="_blank" rel="noopener">読売新聞（Yahoo!ニュース）</a>／<a href="https://higashiaichi.jp/news/detail.php?id=28273" target="_blank" rel="noopener">東愛知新聞</a></div><div class="solo"><a href="../../news/2026-11-24/japan-3/index.html">この話だけのページ →</a></div></div></li>
+<li class="item"><span class="n">4</span><div><div class="t">iDeCo（個人型の年金）が12月1日から変わる。70歳になるまで加入できるように</div>自分で積み立てて老後にそなえる年金のしくみ「iDeCo」が、12月1日から変わります。加入できる年齢は、いまの原則65歳未満から70歳未満に上がります。毎月の積み立ての上限も上がり、自営業の人などは月6.8万円から7.5万円に、会社の年金がない会社員は月6.2万円になります（上限が上がるのは2027年1月の積み立て分からとされています）。受け取りを始められる年齢の上限（75歳）は変わりません。<b>なぜ知っておきたいか：</b>老後のお金のそなえ方の選び方が広がります。くわしくは金融機関などで確かめてください。<div class="src">引用元：<a href="https://www.mhlw.go.jp/web_magazine/column/20261020.html" target="_blank" rel="noopener">厚生労働省 Webマガジン</a>／<a href="https://www.gov-online.go.jp/article/202412/entry-6825.html" target="_blank" rel="noopener">政府広報オンライン</a>／<a href="https://www.resonabank.co.jp/nenkin/ideco/qa/faq8540.html" target="_blank" rel="noopener">りそな銀行</a></div><div class="solo"><a href="../../news/2026-11-24/japan-4/index.html">この話だけのページ →</a></div></div></li>
+<li class="item"><span class="n">5</span><div><div class="t">最低賃金、残る3県も12月はじめに上がる。全国平均は1,177円に（原典未確認）</div>今年度の新しい最低賃金は、12月1日に岩手県と熊本県、12月2日に沖縄県で始まり、これで47都道府県すべてで上がります。全国の平均は1時間1,177円で、前の年度より56円（約5％）上がりました。いちばん高いのは東京都の1,280円、いちばん低いのは宮崎県の1,085円です。数字は解説サイトのまとめによるもので、国の発表そのものは確かめられていません。<b>なぜ知っておきたいか：</b>パートやアルバイトで働く人の時給と、小さな会社やお店の経営に関わります。<div class="src">引用元：<a href="https://taxlabor.com/minimum-wage-japan/" target="_blank" rel="noopener">税務・労務ナビ</a>／<a href="https://hojyokin-portal.jp/columns/saitei_chingin" target="_blank" rel="noopener">補助金ポータル</a>／<a href="https://hiro-money.com/articles/saitei-chingin-2026-hakko-itsukara/" target="_blank" rel="noopener">hiro-money</a></div><div class="solo"><a href="../../news/2026-11-24/japan-5/index.html">この話だけのページ →</a></div></div></li>
 </ol>
 </section>
 
 <section class="food">
 <h2>食と医療の話 <small>吉野敏明先生の動画から</small></h2>
 <div class="mini">
-  <div class="item"><div><div class="t">吉野先生の話：植物の油にふくまれる「リノール酸」は、体からぬけるのに長い時間がかかる</div>吉野敏明先生は11月22日の動画で、次のように話しています。リノール酸は植物の油に入っていて、体にどうしても必要な油ですが、日本人はとりすぎていて、先生の言い方では「許される量の50倍から60倍」食べています。体の脂肪に入ったリノール酸が半分にへるまでに640日、5％にへるまでに3,000日ほどかかるといい、先生は1964年の論文をもとにあげています。<br>これは吉野先生ご自身の考えです（数字は先生が動画で話したもので、こちらでは確かめていません）。体のことや食事を決めるときは、かかりつけの医師に相談してください。<div class="src">引用元：<a href="https://www.youtube.com/watch?v=JbIb_tpshZ8" target="_blank" rel="noopener">YouTube（吉野敏明チャンネル）</a></div></div></div>
+  <div class="item"><div><div class="t">吉野先生の話：植物の油にふくまれる「リノール酸」は、体からぬけるのに長い時間がかかる</div>吉野敏明先生は11月22日の動画で、次のように話しています。リノール酸は植物の油に入っていて、体にどうしても必要な油ですが、日本人はとりすぎていて、先生の言い方では「許される量の50倍から60倍」食べています。体の脂肪に入ったリノール酸が半分にへるまでに640日、5％にへるまでに3,000日ほどかかるといい、先生は1964年の論文をもとにあげています。<br>これは吉野先生ご自身の考えです（数字は先生が動画で話したもので、こちらでは確かめていません）。体のことや食事を決めるときは、かかりつけの医師に相談してください。<div class="src">引用元：<a href="https://www.youtube.com/watch?v=JbIb_tpshZ8" target="_blank" rel="noopener">YouTube（吉野敏明チャンネル）</a></div></div><div class="solo"><a href="../../news/2026-11-24/food-1/index.html">この話だけのページ →</a></div></div>
 </div>
 </section>
 
@@ -355,7 +368,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
 <section class="hokkori">
 <h2>ほっこりする話 <small>最後に、心があたたまる話をひとつ</small></h2>
 <div class="mini">
-  <div class="item"><div><div class="t">英国：病院の看護師さんたちが、敷地でくらしていた野良ねこの家族を助ける</div>英国ブラッドフォードの病院（ブラッドフォード・ロイヤル・インファーマリー）で、看護師さんや職員たちが力を合わせ、病院の敷地でくらしていた野良ねこの親子を助けました。地元のねこの保護団体も手伝いました。「ホリー」と「アイビー」と名づけられた2ひきの子ねこは、また一緒になり、いまは預かりの家で世話をしてもらっています。病院の責任者は「すてきで、気持ちが明るくなる話です」と話しています。<div class="src">引用元：<a href="https://www.nursingtimes.net/hospital-nursing/bradford-hospital-nursing-staff-help-to-rescue-stray-cat-family-23-11-2026/" target="_blank" rel="noopener">Nursing Times</a></div></div></div>
+  <div class="item"><div><div class="t">英国：病院の看護師さんたちが、敷地でくらしていた野良ねこの家族を助ける</div>英国ブラッドフォードの病院（ブラッドフォード・ロイヤル・インファーマリー）で、看護師さんや職員たちが力を合わせ、病院の敷地でくらしていた野良ねこの親子を助けました。地元のねこの保護団体も手伝いました。「ホリー」と「アイビー」と名づけられた2ひきの子ねこは、また一緒になり、いまは預かりの家で世話をしてもらっています。病院の責任者は「すてきで、気持ちが明るくなる話です」と話しています。<div class="src">引用元：<a href="https://www.nursingtimes.net/hospital-nursing/bradford-hospital-nursing-staff-help-to-rescue-stray-cat-family-23-11-2026/" target="_blank" rel="noopener">Nursing Times</a></div></div><div class="solo"><a href="../../news/2026-11-24/hokkori-1/index.html">この話だけのページ →</a></div></div>
 </div>
 </section>
 
@@ -373,7 +386,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
       </div>
       <nav aria-label="Site" style="display: flex; flex-direction: column; gap: 4px">
         <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.2em; color: #8A939A; margin-bottom: 4px">MENU</div>
-        <a href="../../index.html" style="color: #C9CFD3; text-decoration: none">トップ</a><a href="../../program-3months/index.html" style="color: #C9CFD3; text-decoration: none">三か月プログラム</a><a href="../../profile/index.html" style="color: #C9CFD3; text-decoration: none">咲空麻美について</a><a href="../../news/index.html" style="color: #C9CFD3; text-decoration: none">いまここニュース</a><a href="../../index.html#contact" style="color: #C9CFD3; text-decoration: none">お問い合わせ</a>
+        <a href="../../index.html" style="color: #C9CFD3; text-decoration: none">トップ</a><a href="../../program-3months/index.html" style="color: #C9CFD3; text-decoration: none">三か月プログラム</a><a href="../../profile/index.html" style="color: #C9CFD3; text-decoration: none">咲空麻美について</a><a href="../../yomimono/index.html" style="color: #C9CFD3; text-decoration: none">読みもの</a><a href="../../news/index.html" style="color: #C9CFD3; text-decoration: none">いまここニュース</a><a href="https://ameblo.jp/sakura-vp/" style="color: #C9CFD3; text-decoration: none">ブログ（アメブロ）</a><a href="../../index.html#contact" style="color: #C9CFD3; text-decoration: none">お問い合わせ</a>
       </nav>
     </div>
     <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #3E4D46; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px">
@@ -382,7 +395,7 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
     </div>
   </div>
 </footer>
-<script src="../../news/news.js?v=06d8f176"></script>
+<script src="../../news/news.js?v=f1ffc4ce"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e7bb720086434afdb5a9fe8644f314aa"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
