@@ -5,8 +5,6 @@
   var LINE_URL = "https://lin.ee/v6xlqGl";
   var me = document.currentScript;
   var wantBox = me && me.hasAttribute("data-box");
-  // 2026-12-04 (issue #4): ニュースのページは data-box="news" で、ニュースを読む人向けの案内にする
-  var isNews = me && me.getAttribute("data-box") === "news";
 
   var css = ""
     + ".kb-line-box{max-width:940px;margin:40px auto 0;border:1px solid #E2E7E4;border-radius:16px;padding:28px 24px;background:#F4F7F5;color:#23272A;display:grid;gap:12px;font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;line-height:1.8}"
@@ -41,9 +39,7 @@
       box.setAttribute("aria-label", "公式LINE");
       box.innerHTML = ""
         + "<h2>公式LINE「KoKoRoBeing」</h2>"
-        + (isNews
-          ? "<p>いまここニュースの1週間のまとめを、毎週LINEでお届けしています。忙しくて毎朝読めない週も、まとめて追いかけられます。</p>"
-          : "<p>ちょっとした質問や、講座・プログラムのお知らせはLINEで受け取れます。</p>")
+        + "<p>ちょっとした質問や、講座・プログラムのお知らせはLINEで受け取れます。</p>"
         + "<div class=\"gift\"><b>友だち登録プレゼント</b><ul>"
         + "<li>わたしの頑張りすぎタイプチェック</li><li>音声瞑想ガイド</li><li>今日のおみくじ</li>"
         + "</ul></div>"
