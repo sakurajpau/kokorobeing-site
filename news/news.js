@@ -123,8 +123,39 @@
     wrap.insertBefore(nums, at);
   }
   // 2026-12-07 本人「ニュースにlikeボタンが押せるようにして すべての言語で」
-  // 1本ずつのニュースに いいね ボタン。数は Worker(News now\like-worker)に入れ、4つの言葉で合わせて数える
-  (function likes() {
+  // 同日「各ニュースでなくていいです。新着を受け取るの横あたりに」→ ページに1つ、「🔔 新着を受け取る」の横に置く
+  // 数は Worker(News now\like-worker)に入れ、4つの言葉で合わせて数える(id は page-1)
+  (function likePage() {
+    var LW = 'https://kokorobeing-news-like.asami-claudecode.workers.dev', id = 'page-1';
+    var LL = { ja: 'いいね', en: 'Like', id: 'Suka', ko: '좋아요' }[lg] || 'いいね';
+    var dd = wrap.querySelector('header .date'), day = dd && dd.getAttribute('data-day');
+    var at = d.getElementById('follow-top') || dd;
+    if (!at || !day || !/^\d{4}-\d\d-\d\d$/.test(day) || !window.fetch) return;
+    var k = 'nx-like:' + day + ':' + id, on = false;
+    try { on = localStorage.getItem(k) === '1'; } catch (e) { }
+    var b = el('button', 'nx-like nx-like-page' + (on ? ' on' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = '<span class="h" aria-hidden="true"></span><span class="l"></span><span class="c"></span>';
+    b.querySelector('.l').textContent = LL;
+    var c = b.querySelector('.c');
+    b.addEventListener('click', function () {
+      var now = !b.classList.contains('on'), n = (parseInt(c.textContent, 10) || 0) + (now ? 1 : -1);
+      b.classList.toggle('on', now);
+      b.setAttribute('aria-pressed', now ? 'true' : 'false');
+      c.textContent = n > 0 ? n : '';
+      try { if (now) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) { }
+      fetch(LW + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: day, id: id, on: now }) })
+        .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) c.textContent = j.count > 0 ? j.count : ''; }).catch(function () { });
+    });
+    at.parentNode.insertBefore(b, at.nextSibling);
+    fetch(LW + '/likes?day=' + day).then(function (r) { return r.json(); }).then(function (j) {
+      var n = j && j.counts && j.counts[id] || 0; c.textContent = n > 0 ? n : '';
+    }).catch(function () { });
+  })();
+
+  // (使っていない) 1本ずつのニュースに付ける形。2026-12-07 に付けたが、本人の希望でページに1つに変えた
+  false && (function likes() {
     var LW = 'https://kokorobeing-news-like.asami-claudecode.workers.dev';
     var LL = { ja: 'いいね', en: 'Like', id: 'Suka', ko: '좋아요' }[lg] || 'いいね';
     var dd = wrap.querySelector('header .date'), day = dd && dd.getAttribute('data-day');

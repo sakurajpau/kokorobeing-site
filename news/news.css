@@ -212,3 +212,6 @@ html:not([lang="ja"]).nx .wrap > header h1 { white-space:normal; font-size:clamp
 .nx-like.on { border-color:var(--aka); color:var(--aka); background:#F7E6E1; }
 .nx-like.on .h::before { content:"♥"; }
 .nx .item > div > .nx-like:first-child, .mini .item > .nx-like { margin-left:0; }
+/* 同日: いいねはページに1つ、「新着を受け取る」の横に。形をそろえる */
+.nx-like.nx-like-page { margin:8px 0 0 8px; min-height:0; padding:8px 18px; font-size:.9rem; border-color:#C9C3B4; background:#FFFFFF; }
+.nx-like.nx-like-page.on { border-color:var(--aka); background:#F7E6E1; }
