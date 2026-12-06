@@ -15,6 +15,8 @@
 <link rel="alternate" hreflang="ko" href="https://kokorobeing.com/ko/news/">
 <link rel="alternate" hreflang="x-default" href="https://kokorobeing.com/news/">
 <link rel="alternate" type="application/rss+xml" title="Berita Di Sini &amp; Kini" href="https://kokorobeing.com/id/news/feed.xml">
+<link rel="manifest" href="/id/news/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-news.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -399,7 +401,37 @@ h2 small { font-family:"Zen Kaku Gothic New",sans-serif; }
 
 <footer>Untuk menyadari apa yang terjadi, di sini dan saat ini. Diperbarui setiap hari sekitar pukul 05.00 waktu Jepang. Mohon periksa sumber pasar yang terkini sebelum mengambil keputusan keuangan apa pun.</footer>
 </div>
-<section class="follow" id="follow" style="scroll-margin-top:190px;max-width:940px;margin:40px auto 0;border:1px solid #E2E7E4;border-radius:16px;padding:24px;background:#FFFFFF;display:grid;gap:10px;line-height:1.8"><h2 style="margin:0;font-size:20px">Terima edisi baru</h2><p style="margin:0">Berita Di Sini &amp; Kini diperbarui setiap pagi. Ikuti di aplikasi pembaca berita seperti Feedly untuk menerima setiap edisi baru.</p><a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fkokorobeing.com%2Fid%2Fnews%2Ffeed.xml" rel="noopener" target="_blank" style="justify-self:start;display:inline-block;padding:12px 26px;border-radius:999px;background:#3E6A5A;color:#FFFFFF;text-decoration:none;font-weight:700">Ikuti di Feedly</a><p style="margin:0;font-size:.85rem;color:#4A545B;word-break:break-all">Untuk aplikasi lain, daftarkan alamat ini (RSS): <a href="https://kokorobeing.com/id/news/feed.xml">https://kokorobeing.com/id/news/feed.xml</a></p></section>
+<section class="follow" id="follow" style="scroll-margin-top:190px;max-width:940px;margin:40px auto 0;border:1px solid #E2E7E4;border-radius:16px;padding:24px;background:#FFFFFF;display:grid;gap:12px;line-height:1.8"><h2 style="margin:0;font-size:20px">Terima edisi baru</h2><p style="margin:0">Berita Di Sini &amp; Kini diperbarui setiap pagi. Tekan tombol dan pilih “Izinkan” untuk menerima pemberitahuan di ponsel atau komputer saat edisi baru terbit. Tidak perlu email atau pendaftaran.</p><button id="push-btn" type="button" style="justify-self:start;padding:14px 30px;border:0;border-radius:999px;background:#3E6A5A;color:#FFFFFF;font:inherit;font-weight:700;font-size:1rem;cursor:pointer">🔔 Terima pemberitahuan</button><p id="push-msg" role="status" style="display:none;margin:0;padding:10px 14px;border-radius:10px;background:#F4F7F5;color:#23272A"></p><script>(function(){var W="https://kokorobeing-news-push.asami-claudecode.workers.dev",L="id",B="/id/news/",T={"on": "🔔 Terima pemberitahuan", "off": "Hentikan pemberitahuan", "done": "Berhasil! Anda akan diberi tahu saat edisi baru terbit.", "stopped": "Pemberitahuan dihentikan.", "denied": "Pemberitahuan diblokir. Izinkan pemberitahuan untuk situs ini di pengaturan browser, lalu tekan tombol lagi.", "ios": "Di iPhone atau iPad: ketuk tombol Bagikan (kotak dengan panah), pilih “Tambah ke Layar Utama”, buka halaman dari ikon baru di layar utama, lalu tekan tombol ini.", "nosup": "Browser ini tidak dapat menerima pemberitahuan. Silakan coba browser lain seperti Chrome atau Safari.", "err": "Terjadi kesalahan. Silakan tunggu sebentar dan coba lagi."};
+var b=document.getElementById('push-btn'),m=document.getElementById('push-msg');
+function say(t){m.textContent=t;m.style.display=t?'block':'none';}
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var home=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){b.style.display='none';say(ios&&!home?T.ios:T.nosup);return;}
+function u8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+var reg=null,sub=null;
+function show(){b.textContent=sub?T.off:T.on;}
+navigator.serviceWorker.register(B+'sw.js',{scope:B}).then(function(r){reg=r;return r.pushManager.getSubscription();}).then(function(s){sub=s;show();}).catch(function(){});
+b.addEventListener('click',async function(){
+  b.disabled=true;say('');
+  try{
+    if(!reg)reg=await navigator.serviceWorker.register(B+'sw.js',{scope:B});
+    if(sub){
+      await fetch(W+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,endpoint:sub.endpoint})});
+      await sub.unsubscribe();sub=null;show();say(T.stopped);
+    }else{
+      var p=await Notification.requestPermission();
+      if(p!=='granted'){say(T.denied);b.disabled=false;return;}
+      var key=(await (await fetch(W+'/key')).text()).trim();
+      await navigator.serviceWorker.ready;
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+      var r=await fetch(W+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,sub:sub.toJSON()})});
+      if(!r.ok)throw 0;
+      show();say(T.done);
+    }
+  }catch(e){say(T.err);}
+  b.disabled=false;
+});
+})();</script></section>
 </main>
 <footer style="padding: 56px 24px 32px; background: #2A3832; color: #9FA9B0; font-size: 14px; line-height: 1.9">
   <div style="max-width: 1120px; margin: 0 auto">

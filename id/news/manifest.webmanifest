@@ -1,0 +1,22 @@
+{
+ "name": "Berita Di Sini & Kini",
+ "short_name": "Di Sini & Kini",
+ "lang": "id",
+ "start_url": "/id/news/",
+ "scope": "/id/news/",
+ "display": "standalone",
+ "background_color": "#F2F0EB",
+ "theme_color": "#3E6A5A",
+ "icons": [
+  {
+   "src": "/images/news-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/news-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

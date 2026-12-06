@@ -1,0 +1,22 @@
+{
+ "name": "Here & Now News",
+ "short_name": "Here & Now",
+ "lang": "en",
+ "start_url": "/en/news/",
+ "scope": "/en/news/",
+ "display": "standalone",
+ "background_color": "#F2F0EB",
+ "theme_color": "#3E6A5A",
+ "icons": [
+  {
+   "src": "/images/news-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/news-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
