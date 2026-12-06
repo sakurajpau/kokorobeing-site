@@ -154,6 +154,92 @@
     }).catch(function () { });
   })();
 
+  // 2026-12-07 本人「コメントも入れられるように」「コメントにもいいね」「確かめてから出す」「ニュースとほっこりの間」
+  // 書かれたコメントは、本人が管理ページ(Worker の /admin)で「出す」を押したものだけ見える
+  (function comments() {
+    var LW = 'https://kokorobeing-news-like.asami-claudecode.workers.dev';
+    var CT = {
+      ja: { h: 'みんなのコメント', s: '読んで感じたことを、ひとことどうぞ', none: 'まだコメントはありません。', name: 'ニックネーム', body: 'コメント', send: '送る',
+        note: 'コメントは、こちらで読んでからページに出します（少し時間がかかります）。本名・住所・電話番号など、個人のことは書かないでください。',
+        thanks: 'ありがとうございます。読んでから、ページに出します。', many: '続けて送れません。少し時間をおいてください。', err: '送れませんでした。もう一度ためしてください。', like: 'いいね' },
+      en: { h: 'Comments', s: 'Share a few words about what you read', none: 'No comments yet.', name: 'Nickname', body: 'Comment', send: 'Send',
+        note: 'We read each comment before it appears on this page, so it may take a while. Please do not write your real name, address, phone number or other personal details.',
+        thanks: 'Thank you. Your comment will appear after we read it.', many: 'Please wait a little before sending again.', err: 'Could not send. Please try again.', like: 'Like' },
+      id: { h: 'Komentar', s: 'Tulis sedikit tentang apa yang Anda rasakan', none: 'Belum ada komentar.', name: 'Nama panggilan', body: 'Komentar', send: 'Kirim',
+        note: 'Kami membaca setiap komentar sebelum ditampilkan di halaman ini, jadi mungkin perlu waktu. Jangan menulis nama asli, alamat, nomor telepon, atau data pribadi lainnya.',
+        thanks: 'Terima kasih. Komentar Anda akan muncul setelah kami membacanya.', many: 'Mohon tunggu sebentar sebelum mengirim lagi.', err: 'Gagal mengirim. Silakan coba lagi.', like: 'Suka' },
+      ko: { h: '댓글', s: '읽고 느낀 점을 한마디 남겨 주세요', none: '아직 댓글이 없습니다.', name: '닉네임', body: '댓글', send: '보내기',
+        note: '댓글은 저희가 읽은 뒤에 이 페이지에 올립니다(조금 시간이 걸립니다). 실명, 주소, 전화번호 등 개인 정보는 쓰지 마세요.',
+        thanks: '감사합니다. 읽은 뒤에 페이지에 올리겠습니다.', many: '잠시 후에 다시 보내 주세요.', err: '보내지 못했습니다. 다시 시도해 주세요.', like: '좋아요' }
+    };
+    var C = CT[lg] || CT.ja, cl = CT[lg] ? lg : 'ja';
+    var dd = wrap.querySelector('header .date'), day = dd && dd.getAttribute('data-day');
+    if (!day || !/^\d{4}-\d\d-\d\d$/.test(day) || !window.fetch) return;
+    var sec = el('section', 'nx-comments');
+    sec.id = 'comments';
+    var h2 = el('h2', '', C.h + ' '); h2.appendChild(el('small', '', C.s)); sec.appendChild(h2);
+    var list = el('div', 'cm-list'); list.appendChild(el('p', 'cm-none', C.none)); sec.appendChild(list);
+    var f = el('form', 'cm-form');
+    f.innerHTML = '<label><span></span><input name="name" maxlength="20" required autocomplete="nickname"></label>'
+      + '<label><span></span><textarea name="body" maxlength="400" rows="4" required></textarea></label>'
+      + '<p class="cm-note"></p><button type="submit" class="cm-send"></button><p class="cm-msg" role="status" hidden></p>';
+    var lb = f.querySelectorAll('label span'); lb[0].textContent = C.name; lb[1].textContent = C.body;
+    f.querySelector('.cm-note').textContent = C.note; f.querySelector('.cm-send').textContent = C.send;
+    try { f.name.value = localStorage.getItem('nx-nick') || ''; } catch (e) { }
+    var msg = f.querySelector('.cm-msg');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = f.elements.name.value.trim(), body = f.elements.body.value.trim(), btn = f.querySelector('.cm-send');
+      if (!name || body.length < 2) return;
+      btn.disabled = true;
+      try { localStorage.setItem('nx-nick', name); } catch (e2) { }
+      fetch(LW + '/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: day, lang: cl, name: name, body: body }) })
+        .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (x) {
+          msg.hidden = false;
+          if (x.j && x.j.ok) { msg.textContent = C.thanks; f.elements.body.value = ''; }
+          else msg.textContent = x.s === 429 ? C.many : C.err;
+        }).catch(function () { msg.hidden = false; msg.textContent = C.err; })
+        .then(function () { btn.disabled = false; });
+    });
+    sec.appendChild(f);
+    // ニュースのすぐあと(今日はどんな日・相場・ほっこりのうち、いちばん前にあるものの前)に置く
+    var at = [wrap.querySelector('section.hokkori'), wrap.querySelector('.sec-today'), market[0], d.getElementById('mindful'), wrap.querySelector(':scope > footer')]
+      .filter(Boolean).sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; })[0];
+    wrap.insertBefore(sec, at || null);
+
+    function likeBtn(c) {
+      var k = 'nx-clike:' + c.cid, on = false;
+      try { on = localStorage.getItem(k) === '1'; } catch (e) { }
+      var b = el('button', 'nx-like cm-like' + (on ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = '<span class="h" aria-hidden="true"></span><span class="l"></span><span class="c"></span>';
+      b.querySelector('.l').textContent = C.like;
+      var cc = b.querySelector('.c'); cc.textContent = c.likes > 0 ? c.likes : '';
+      b.addEventListener('click', function () {
+        var now = !b.classList.contains('on'), n = (parseInt(cc.textContent, 10) || 0) + (now ? 1 : -1);
+        b.classList.toggle('on', now); b.setAttribute('aria-pressed', now ? 'true' : 'false');
+        cc.textContent = n > 0 ? n : '';
+        try { if (now) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) { }
+        fetch(LW + '/comment-like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cid: c.cid, on: now }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) cc.textContent = j.count > 0 ? j.count : ''; }).catch(function () { });
+      });
+      return b;
+    }
+    fetch(LW + '/comments?day=' + day + '&lang=' + cl).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.comments || !j.comments.length) return;
+      list.innerHTML = '';
+      j.comments.forEach(function (c) {
+        var it = el('div', 'cm-item');
+        it.appendChild(el('div', 'cm-name', c.name));
+        it.appendChild(el('div', 'cm-body', c.body));
+        it.appendChild(likeBtn(c));
+        list.appendChild(it);
+      });
+    }).catch(function () { });
+  })();
+
   // (使っていない) 1本ずつのニュースに付ける形。2026-12-07 に付けたが、本人の希望でページに1つに変えた
   false && (function likes() {
     var LW = 'https://kokorobeing-news-like.asami-claudecode.workers.dev';
