@@ -202,3 +202,13 @@ html:not([lang="ja"]).nx .wrap > header h1 { white-space:normal; font-size:clamp
   .nx .sec-top .list > .item:nth-child(3) { border-top:1px solid var(--ink); }
   .nx .sec-top .list > .item:nth-child(4) { border-top:1px solid var(--ink); }
 }
+/* 2026-12-07 いいねボタン(news.js が足す)。新聞の紙面に合わせて墨の線、押すと朱のハート */
+.nx-like { display:inline-flex; align-items:center; gap:6px; margin:10px 0 0 8px; min-height:40px; padding:0 14px; border:1px solid var(--line); border-radius:999px;
+  background:transparent; color:var(--sub); font:inherit; font-size:.84rem; font-weight:700; cursor:pointer; vertical-align:middle; }
+.nx-like .h::before { content:"♡"; font-size:1.05rem; line-height:1; }
+.nx-like .c:empty { display:none; }
+.nx-like .c { font-family:"Jost",sans-serif; font-weight:500; }
+.nx-like:hover, .nx-like:focus-visible { border-color:var(--aka); color:var(--aka); }
+.nx-like.on { border-color:var(--aka); color:var(--aka); background:#F7E6E1; }
+.nx-like.on .h::before { content:"♥"; }
+.nx .item > div > .nx-like:first-child, .mini .item > .nx-like { margin-left:0; }

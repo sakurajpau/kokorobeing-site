@@ -122,5 +122,51 @@
     nums.appendChild(run);
     wrap.insertBefore(nums, at);
   }
+  // 2026-12-07 本人「ニュースにlikeボタンが押せるようにして すべての言語で」
+  // 1本ずつのニュースに いいね ボタン。数は Worker(News now\like-worker)に入れ、4つの言葉で合わせて数える
+  (function likes() {
+    var LW = 'https://kokorobeing-news-like.asami-claudecode.workers.dev';
+    var LL = { ja: 'いいね', en: 'Like', id: 'Suka', ko: '좋아요' }[lg] || 'いいね';
+    var dd = wrap.querySelector('header .date'), day = dd && dd.getAttribute('data-day');
+    if (!day || !/^\d{4}-\d\d-\d\d$/.test(day) || !window.fetch) return;
+    function mine(id, v) {
+      var k = 'nx-like:' + day + ':' + id;
+      try { if (v === undefined) return localStorage.getItem(k) === '1'; if (v) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch (e) { }
+      return false;
+    }
+    var btns = {}, seen = {};
+    secs.forEach(function (s) {
+      var key = s.classList.contains('sec-mideast') ? 'mideast' : s.classList.contains('sec-world') ? 'world'
+        : s.classList.contains('sec-japan') ? 'japan' : s.classList.contains('hokkori') ? 'hokkori'
+        : s.classList.contains('food') ? 'food' : s.classList.contains('sec-other') ? 'other' : '';
+      if (!key) return;
+      var items = s.querySelectorAll(key === 'mideast' || key === 'world' || key === 'japan' ? 'ol.list > .item' : '.mini .item');
+      [].forEach.call(items, function (it) {
+        seen[key] = (seen[key] || 0) + 1;
+        var id = key + '-' + seen[key], on = mine(id);
+        var b = el('button', 'nx-like' + (on ? ' on' : ''));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.innerHTML = '<span class="h" aria-hidden="true"></span><span class="l"></span><span class="c"></span>';
+        b.querySelector('.l').textContent = LL;
+        b.addEventListener('click', function () {
+          var now = !b.classList.contains('on'), c = b.querySelector('.c'), n = (parseInt(c.textContent, 10) || 0) + (now ? 1 : -1);
+          b.classList.toggle('on', now);
+          b.setAttribute('aria-pressed', now ? 'true' : 'false');
+          c.textContent = n > 0 ? n : '';
+          mine(id, now);
+          fetch(LW + '/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: day, id: id, on: now }) })
+            .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) c.textContent = j.count > 0 ? j.count : ''; }).catch(function () { });
+        });
+        (it.querySelector(':scope > div') || it).appendChild(b);
+        btns[id] = b;
+      });
+    });
+    fetch(LW + '/likes?day=' + day).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.counts) return;
+      Object.keys(btns).forEach(function (id) { var n = j.counts[id] || 0; btns[id].querySelector('.c').textContent = n > 0 ? n : ''; });
+    }).catch(function () { });
+  })();
+
   root.classList.add('nx');
 })();
