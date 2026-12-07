@@ -230,3 +230,7 @@ html:not([lang="ja"]).nx .wrap > header h1 { white-space:normal; font-size:clamp
 .nx-comments .cm-send { justify-self:start; padding:10px 28px; border:0; border-radius:999px; background:#3E6A5A; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
 .nx-comments .cm-send:disabled { opacity:.6; }
 .nx-comments .cm-msg { margin:0; padding:8px 12px; background:#F4F7F5; border-radius:8px; }
+/* 同日: 送ったあとのお礼をはっきり。承認待ちのコメントは、書いた人にだけ「確認中」で見せる */
+.nx-comments .cm-msg.cm-thanks { background:#E8F1EC; border:1px solid #3E6A5A; color:#23392F; font-weight:700; padding:12px 14px; }
+.nx-comments .cm-wait { opacity:.85; border:1px dashed var(--line); padding:10px 12px; margin-top:8px; background:#FBF9F3; }
+.nx-comments .cm-tag { display:inline-block; font-size:.8rem; color:#3E6A5A; font-weight:700; margin-bottom:4px; }

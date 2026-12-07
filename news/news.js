@@ -161,16 +161,16 @@
     var CT = {
       ja: { h: 'みんなのコメント', s: '読んで感じたことを、ひとことどうぞ', none: 'まだコメントはありません。', name: 'ニックネーム', body: 'コメント', send: '送る',
         note: 'コメントは、こちらで読んでからページに出します（少し時間がかかります）。本名・住所・電話番号など、個人のことは書かないでください。',
-        thanks: 'ありがとうございます。読んでから、ページに出します。', many: '続けて送れません。少し時間をおいてください。', err: '送れませんでした。もう一度ためしてください。', like: 'いいね' },
+        thanks: 'ありがとうございます！コメントを受け取りました。承認されたら、このページに表示されます。', wait: '確認中　承認されたら、みんなに表示されます（いまは、あなたにだけ見えています）', many: '続けて送れません。少し時間をおいてください。', err: '送れませんでした。もう一度ためしてください。', like: 'いいね' },
       en: { h: 'Comments', s: 'Share a few words about what you read', none: 'No comments yet.', name: 'Nickname', body: 'Comment', send: 'Send',
         note: 'We read each comment before it appears on this page, so it may take a while. Please do not write your real name, address, phone number or other personal details.',
-        thanks: 'Thank you. Your comment will appear after we read it.', many: 'Please wait a little before sending again.', err: 'Could not send. Please try again.', like: 'Like' },
+        thanks: 'Thank you! We have received your comment. It will be shown on this page once it is approved.', wait: 'Waiting for approval. Everyone will see it once it is approved (for now, only you can see it).', many: 'Please wait a little before sending again.', err: 'Could not send. Please try again.', like: 'Like' },
       id: { h: 'Komentar', s: 'Tulis sedikit tentang apa yang Anda rasakan', none: 'Belum ada komentar.', name: 'Nama panggilan', body: 'Komentar', send: 'Kirim',
         note: 'Kami membaca setiap komentar sebelum ditampilkan di halaman ini, jadi mungkin perlu waktu. Jangan menulis nama asli, alamat, nomor telepon, atau data pribadi lainnya.',
-        thanks: 'Terima kasih. Komentar Anda akan muncul setelah kami membacanya.', many: 'Mohon tunggu sebentar sebelum mengirim lagi.', err: 'Gagal mengirim. Silakan coba lagi.', like: 'Suka' },
+        thanks: 'Terima kasih! Komentar Anda sudah kami terima. Komentar akan ditampilkan di halaman ini setelah disetujui.', wait: 'Menunggu persetujuan. Semua orang bisa melihatnya setelah disetujui (sekarang hanya Anda yang bisa melihatnya).', many: 'Mohon tunggu sebentar sebelum mengirim lagi.', err: 'Gagal mengirim. Silakan coba lagi.', like: 'Suka' },
       ko: { h: '댓글', s: '읽고 느낀 점을 한마디 남겨 주세요', none: '아직 댓글이 없습니다.', name: '닉네임', body: '댓글', send: '보내기',
         note: '댓글은 저희가 읽은 뒤에 이 페이지에 올립니다(조금 시간이 걸립니다). 실명, 주소, 전화번호 등 개인 정보는 쓰지 마세요.',
-        thanks: '감사합니다. 읽은 뒤에 페이지에 올리겠습니다.', many: '잠시 후에 다시 보내 주세요.', err: '보내지 못했습니다. 다시 시도해 주세요.', like: '좋아요' }
+        thanks: '감사합니다! 댓글을 받았습니다. 승인되면 이 페이지에 표시됩니다.', wait: '승인 대기 중. 승인되면 모두에게 표시됩니다(지금은 나에게만 보입니다).', many: '잠시 후에 다시 보내 주세요.', err: '보내지 못했습니다. 다시 시도해 주세요.', like: '좋아요' }
     };
     var C = CT[lg] || CT.ja, cl = CT[lg] ? lg : 'ja';
     var dd = wrap.querySelector('header .date'), day = dd && dd.getAttribute('data-day');
@@ -197,8 +197,12 @@
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (x) {
           msg.hidden = false;
-          if (x.j && x.j.ok) { msg.textContent = C.thanks; f.elements.body.value = ''; }
-          else msg.textContent = x.s === 429 ? C.many : C.err;
+          if (x.j && x.j.ok) {
+            msg.textContent = C.thanks; msg.className = 'cm-msg cm-thanks'; f.elements.body.value = '';
+            if (x.j.cid) { var w = waits(); w.push({ cid: x.j.cid, name: name, body: body }); waits(w); }
+            render(); msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+          else { msg.className = 'cm-msg'; msg.textContent = x.s === 429 ? C.many : C.err; }
         }).catch(function () { msg.hidden = false; msg.textContent = C.err; })
         .then(function () { btn.disabled = false; });
     });
@@ -227,16 +231,37 @@
       });
       return b;
     }
-    fetch(LW + '/comments?day=' + day + '&lang=' + cl).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j || !j.comments || !j.comments.length) return;
+    // 書いた人のブラウザーにだけ、承認待ちのコメントを「確認中」として見せる(承認されたら、ふつうのコメントとして出る)
+    var WK = 'nx-cwait:' + day + ':' + cl, shown = [];
+    function waits(v) {
+      try { if (v === undefined) return JSON.parse(localStorage.getItem(WK) || '[]'); if (v.length) localStorage.setItem(WK, JSON.stringify(v)); else localStorage.removeItem(WK); } catch (e) { }
+      return [];
+    }
+    function render() {
+      var ok = {}, w;
+      shown.forEach(function (c) { ok[c.cid] = 1; });
+      w = waits().filter(function (c) { return !ok[c.cid]; });
+      waits(w);
       list.innerHTML = '';
-      j.comments.forEach(function (c) {
+      shown.forEach(function (c) {
         var it = el('div', 'cm-item');
         it.appendChild(el('div', 'cm-name', c.name));
         it.appendChild(el('div', 'cm-body', c.body));
         it.appendChild(likeBtn(c));
         list.appendChild(it);
       });
+      w.forEach(function (c) {
+        var it = el('div', 'cm-item cm-wait');
+        it.appendChild(el('div', 'cm-tag', C.wait));
+        it.appendChild(el('div', 'cm-name', c.name));
+        it.appendChild(el('div', 'cm-body', c.body));
+        list.appendChild(it);
+      });
+      if (!list.children.length) list.appendChild(el('p', 'cm-none', C.none));
+    }
+    render();
+    fetch(LW + '/comments?day=' + day + '&lang=' + cl).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.comments) { shown = j.comments; render(); }
     }).catch(function () { });
   })();
 
