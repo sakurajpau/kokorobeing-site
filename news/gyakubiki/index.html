@@ -60,6 +60,12 @@ h2 small { font-size:.8rem; color:var(--sub); font-weight:400; }
 .wrap footer { font-size:.84rem; color:var(--sub); border-top:1px solid var(--line); padding-top:12px; }
 .archive .days { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
 .archive .days a { display:inline-block; padding:4px 14px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-variant-numeric:tabular-nums; }
+.archive .months { margin-top:14px; display:grid; gap:10px; }
+.archive details > summary { display:inline-block; cursor:pointer; padding:4px 16px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--shu); font-variant-numeric:tabular-nums; list-style:none; }
+.archive details > summary::-webkit-details-marker { display:none; }
+.archive details > summary::before { content:"\25B8"; margin-right:6px; }
+.archive details[open] > summary::before { content:"\25BE"; }
+.archive details[open] > .days { margin-top:10px; }
 
 :root { --bg:#f5efe2; --paper:#fffbf2; --ink:#2f2822; --sub:#76685a; --line:#e0d4bf;
   --shu:#a8432a; --up:#2d7a4d; --down:#b0352f; --soft:#efe4cf;
