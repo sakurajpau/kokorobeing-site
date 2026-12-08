@@ -40,8 +40,8 @@
       box.innerHTML = ""
         + "<h2>公式LINE「KoKoRoBeing」</h2>"
         + "<p>ちょっとした質問や、講座・プログラムのお知らせはLINEで受け取れます。</p>"
-        + "<div class=\"gift\"><b>友だち登録プレゼント</b><ul>"
-        + "<li>わたしの振り回されタイプチェック</li><li>音声瞑想ガイド</li><li>今日のおみくじ</li>"
+        + "<div class=\"gift\"><b>友だち登録で、2つのギフト</b><ul>"
+        + "<li>潜在意識ゲーム(2週間ごとに入れかわります)</li><li>今日のおみくじ</li>"
         + "</ul></div>"
         + "<a class=\"kb-line-btn\" href=\"" + LINE_URL + "\">LINEで友だち追加する</a>";
       // 記事ページは本文のすぐ下(data-line-here)に出す。ないページは本文の最後
