@@ -78,7 +78,7 @@ def render(posts):
                '<span aria-hidden="true" style="display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; background: #EEF5F0"></span>')
         cards.append(
             f'      <a href="{html.escape(p["link"])}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1E2328">'
-            f'{img}<span style="font-size: 13px; color: #5B6770">{html.escape(p["date"])}・{p["site"]}</span>'
+            f'{img}<span style="font-size: 13px; color: #5B6770">{html.escape(p["date"])}<span style="display: inline-block">・{p["site"]}</span></span>'
             f'<span style="font-weight: 700; font-size: 14px; line-height: 1.7">{html.escape(p["title"])}</span></a>')
     return (START + '\n    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(140px, calc(33.33% - 16px)), 1fr)); gap: 24px 16px">\n'
             + "\n".join(cards) + "\n    </div>\n    " + END)
