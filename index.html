@@ -437,7 +437,18 @@ h2{font-family:'Zen Maru Gothic',sans-serif;font-size:clamp(24px,3.6vw,32px) !im
   </div>
   <div style="margin-top: 14px"><a href="taiken/" style="color: #FFFFFF; font-weight: 700">無料体験について、くわしく見る →</a></div>
   <div style="margin-top: 16px; font-size: 13px; color: #9FA9B0">予約が確定したら、Google Meetのリンクをお知らせします。ご都合のよい日時がないときは、<a href="https://lin.ee/v6xlqGl" style="color: #C9CFD3">公式LINEでご相談ください</a></div>
-  <div style="margin-top: 6px; font-size: 13px; color: #C9CFD3">公式LINEにご登録いただくと、「マインドフルネス学習ノート(全55レッスン)」「音声瞑想ガイド」「今日のおみくじ」「わたしの振り回されタイプチェック」の4つをプレゼントしています</div>
+  <div id="line-gift" style="margin: 36px auto 0; max-width: 560px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 24px; padding: 26px 22px 24px; text-align: left">
+    <div style="font-weight: 700; font-size: 18px; line-height: 1.6; color: #FFFFFF; text-align: center; margin-bottom: 16px">公式LINEに登録すると、<br>2つのギフトが手に入ります</div>
+    <div style="background: rgba(255,255,255,0.10); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px">
+      <div style="font-weight: 700; color: #FFFFFF">1. 潜在意識ゲーム</div>
+      <div style="font-size: 14px; color: #E6EAE7; line-height: 1.8">直感でえらぶだけで、心の奥の気持ちに気づけるゲームです。2週間ごとに入れかわります。<br>いまのゲーム:「KoKoRo <span id="kb-game-now">直感ふたつの道</span>」</div>
+    </div>
+    <div style="background: rgba(255,255,255,0.10); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px">
+      <div style="font-weight: 700; color: #FFFFFF">2. 今日のおみくじ</div>
+      <div style="font-size: 14px; color: #E6EAE7; line-height: 1.8">1日1回ひけるおみくじです。今日のことばが届きます。</div>
+    </div>
+    <div style="text-align: center"><a href="https://lin.ee/v6xlqGl" style="display: inline-block; padding: 14px 30px; border-radius: 999px; background: #06C755; color: #FFFFFF; text-decoration: none; font-weight: 700">公式LINEに登録する(無料)</a></div>
+  </div>
 </section>
 
 <section id="profile" style="padding: 104px 24px; background: #FFFDF8">
@@ -665,6 +676,7 @@ h2{font-family:'Zen Maru Gothic',sans-serif;font-size:clamp(24px,3.6vw,32px) !im
 </footer>
 
 </div>
+<script src="https://sakurajpau.github.io/thought-dump-game/games.js" async onload="try{document.getElementById('kb-game-now').textContent=window.KOKORO.current()[0].name}catch(e){}"></script>
 <script src="line-cta.js" defer></script>
 </body>
 </html>
