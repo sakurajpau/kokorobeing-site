@@ -18,6 +18,10 @@ COUNT = 6
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "index.html"
 START, END = "<!--BLOG:START-->", "<!--BLOG:END-->"
+# 写真のすぐ下の「新着のお知らせ」。この目印の間を毎朝書きかえる。
+# 講座の募集など手で入れるお知らせは、<!--NEWS:START--> より上に <li> を1行足す。
+NEWS_START, NEWS_END = "<!--NEWS:START-->", "<!--NEWS:END-->"
+NEWS_COUNT = 3
 
 
 def fetch(url=RSS):
@@ -84,6 +88,24 @@ def render(posts):
             + "\n".join(cards) + "\n    </div>\n    " + END)
 
 
+def render_news(posts):
+    rows = []
+    for p in posts[:NEWS_COUNT]:
+        rows.append(
+            f'      <li><a href="{html.escape(p["link"])}">'
+            f'<span style="font-size: 13px; color: #5B6770">{html.escape(p["date"])}</span>'
+            f'<span style="font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #EEF5F0; color: #3E6A5A; white-space: nowrap">ブログ({p["site"]})</span>'
+            f'<span class="kb-news-t">{html.escape(p["title"])}</span></a></li>')
+    return NEWS_START + "\n" + "\n".join(rows) + "\n" + NEWS_END
+
+
+def replace_between(t, a_mark, b_mark, new):
+    a, b = t.find(a_mark), t.find(b_mark)
+    if a < 0 or b < 0:
+        return t
+    return t[:a] + new + t[b + len(b_mark):]
+
+
 def main():
     posts = []
     for name, url, parse in (("アメブロ", RSS, items), ("note", NOTE_RSS, note_items)):
@@ -101,6 +123,7 @@ def main():
     if a < 0 or b < 0:
         sys.exit("index.html にブログ欄の目印がありません")
     n = t[:a] + render(posts) + t[b + len(END):]
+    n = replace_between(n, NEWS_START, NEWS_END, render_news(posts))
     if n != t:
         PAGE.write_text(n, encoding="utf-8", newline="")
         print(f"ブログ欄を更新しました({len(posts)}件)")
