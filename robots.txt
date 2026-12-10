@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /subscribe
+Disallow: /unsubscribe
 
 Sitemap: https://kokorobeing.com/sitemap.xml
